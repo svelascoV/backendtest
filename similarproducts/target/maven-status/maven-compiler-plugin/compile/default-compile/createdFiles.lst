@@ -1,0 +1,11 @@
+com/example/similarproducts/domain/port/ProductApiPort.class
+com/example/similarproducts/SimilarProductsApiApplication.class
+com/example/similarproducts/domain/exception/ExternalServiceException.class
+com/example/similarproducts/config/WebConfig.class
+com/example/similarproducts/config/CacheConfig.class
+com/example/similarproducts/infrastructure/in/controller/ProductController.class
+com/example/similarproducts/applications/service/ProductService.class
+com/example/similarproducts/domain/exception/ProductNotFoundException.class
+com/example/similarproducts/domain/exception/GeneralExceptionHandler.class
+com/example/similarproducts/infrastructure/out/api/ProductApiAdapter.class
+com/example/similarproducts/domain/model/ProductDetail.class

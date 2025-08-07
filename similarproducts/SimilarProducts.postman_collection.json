@@ -1,0 +1,343 @@
+{
+	"info": {
+		"_postman_id": "4687dc1d-df28-44bc-97d0-571d44bc0b87",
+		"name": "SimilarProducts",
+		"description": "E2E test collection for similar products API with caching and validations",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "570916"
+	},
+	"item": [
+		{
+			"name": "5. Caching: call product 1 multiple times",
+			"item": [
+				{
+					"name": "5.1 First Call",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:5000/product/1/similar",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5000",
+							"path": [
+								"product",
+								"1",
+								"similar"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "5.2 Second Call",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"pm.test(\"Response came from cache (if timing is fast)\", function () {",
+									"    const responseTime = pm.response.responseTime;",
+									"    console.log(\"Response time:\", responseTime);",
+									"",
+									"    pm.expect(responseTime).to.be.below(50);",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:5000/product/1/similar",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5000",
+							"path": [
+								"product",
+								"1",
+								"similar"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "5.3 Third Call",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"pm.test(\"Response came from cache (if timing is fast)\", function () {",
+									"    const responseTime = pm.response.responseTime;",
+									"    console.log(\"Response time:\", responseTime);",
+									"",
+									"    pm.expect(responseTime).to.be.below(50);",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:5000/product/1/similar",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5000",
+							"path": [
+								"product",
+								"1",
+								"similar"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "1. Should return similar products for product 1",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 200\", function () {",
+							"    pm.response.to.have.status(200);",
+							"});",
+							"",
+							"pm.test(\"Response is an array of products\", function () {",
+							"    var jsonData = pm.response.json();",
+							"    pm.expect(jsonData).to.be.an('array');",
+							"    jsonData.forEach(function(p) {",
+							"        pm.expect(p).to.have.property('id');",
+							"        pm.expect(p).to.have.property('name');",
+							"        pm.expect(p).to.have.property('price');",
+							"        pm.expect(p).to.have.property('availability');",
+							"    });",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:5000/product/1/similar",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "5000",
+					"path": [
+						"product",
+						"1",
+						"similar"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Should return a 502 due to timeout retrieving productId 1000",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 502\", function () {",
+							"    pm.response.to.have.status(502);",
+							"});",
+							"",
+							"pm.test(\"Returns array of similar products\", function () {",
+							"   pm.expect(pm.response.text()).to.include(\"Failed to get similar IDs for product: 1000\");",
+							"});",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:5000/product/2/similar",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "5000",
+					"path": [
+						"product",
+						"2",
+						"similar"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Should return a 502 due to external server error retrieving product details of 6",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 502\", function () {",
+							"    pm.response.to.have.status(502);",
+							"});",
+							"",
+							"pm.test(\"Returns product not found message\", function () {",
+							"    pm.expect(pm.response.text()).to.include(\"Failed to get similar IDs for product: 6\");",
+							"});",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:5000/product/5/similar",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "5000",
+					"path": [
+						"product",
+						"5",
+						"similar"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "4. External service failure (simulate 500 from mock)",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 404\", function () {",
+							"    pm.response.to.have.status(404);",
+							"});",
+							"",
+							"pm.test(\"Returns external service error message\", function () {",
+							"    const responseData = pm.response.text();",
+							"    pm.expect(responseData).to.include(\"Product not found: 5\");",
+							"});",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:5000/product/4/similar",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "5000",
+					"path": [
+						"product",
+						"4",
+						"similar"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "6. Should return 400 for negative product ID",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 400\", function () {",
+							"    pm.response.to.have.status(400);",
+							"});",
+							"",
+							"pm.test(\"Returns validation error\", function () {",
+							"    const res = pm.response.text();",
+							"    pm.expect(res).to.include(\"Product ID must be positive\");",
+							"});",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:5000/product/-1/similar",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "5000",
+					"path": [
+						"product",
+						"-1",
+						"similar"
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}

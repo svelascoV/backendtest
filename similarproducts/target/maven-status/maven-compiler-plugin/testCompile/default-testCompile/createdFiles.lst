@@ -1,0 +1,3 @@
+com/example/similarproducts/SimilarProductsApiApplicationTests.class
+com/example/similarproducts/infrastructure/in/controller/ProductControllerTest.class
+com/example/similarproducts/applications/service/ProductServiceTest.class

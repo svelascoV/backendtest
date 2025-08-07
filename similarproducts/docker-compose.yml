@@ -1,0 +1,10 @@
+version: '3.8'
+
+services:
+  similar-products-api:
+    build: .
+    ports:
+      - "5000:5000"
+    environment:
+      - SPRING_PROFILES_ACTIVE=dev
+    depends_on: []

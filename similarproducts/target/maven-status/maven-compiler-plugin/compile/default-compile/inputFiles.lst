@@ -1,0 +1,11 @@
+/home/socrates/Documents/Job Applications/similarproducts/src/main/java/com/example/similarproducts/SimilarProductsApiApplication.java
+/home/socrates/Documents/Job Applications/similarproducts/src/main/java/com/example/similarproducts/applications/service/ProductService.java
+/home/socrates/Documents/Job Applications/similarproducts/src/main/java/com/example/similarproducts/config/CacheConfig.java
+/home/socrates/Documents/Job Applications/similarproducts/src/main/java/com/example/similarproducts/config/WebConfig.java
+/home/socrates/Documents/Job Applications/similarproducts/src/main/java/com/example/similarproducts/domain/exception/ExternalServiceException.java
+/home/socrates/Documents/Job Applications/similarproducts/src/main/java/com/example/similarproducts/domain/exception/GeneralExceptionHandler.java
+/home/socrates/Documents/Job Applications/similarproducts/src/main/java/com/example/similarproducts/domain/exception/ProductNotFoundException.java
+/home/socrates/Documents/Job Applications/similarproducts/src/main/java/com/example/similarproducts/domain/model/ProductDetail.java
+/home/socrates/Documents/Job Applications/similarproducts/src/main/java/com/example/similarproducts/domain/port/ProductApiPort.java
+/home/socrates/Documents/Job Applications/similarproducts/src/main/java/com/example/similarproducts/infrastructure/in/controller/ProductController.java
+/home/socrates/Documents/Job Applications/similarproducts/src/main/java/com/example/similarproducts/infrastructure/out/api/ProductApiAdapter.java
